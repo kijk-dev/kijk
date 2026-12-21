@@ -1,0 +1,4 @@
+[
+  {"name": "Add The Cart", "cwd": "/home/dev/shop", "busy": true, "last": "now"},
+  {"name": "Fix The Login Bug", "cwd": "/home/dev/api", "busy": false, "last": "2026-12-21T21:52:30Z"}
+]

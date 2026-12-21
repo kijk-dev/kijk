@@ -2,6 +2,7 @@
 package agentstest
 
 import (
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"os"
@@ -58,6 +59,19 @@ func TakeLock(path string) (unlock func(), err error) {
 		return nil, err
 	}
 	return func() { f.Close() }, nil
+}
+
+// readRecording is the recorded replies in the test folder of the agent type typ.
+func readRecording(typ string) []Record {
+	var records []Record
+	b, err := os.ReadFile(filepath.Join(testdata(), typ, "replies.json"))
+	if err == nil {
+		err = json.Unmarshal(b, &records)
+	}
+	if err != nil {
+		panic(fmt.Sprintf("cannot read the recording of %s: %v", typ, err))
+	}
+	return records
 }
 
 // testdata is internal/agents/testdata, found from the folder a test runs in.
