@@ -46,6 +46,20 @@ func CopyDir(t *testing.T, from, to string) {
 	}
 }
 
+// TakeLock takes an exclusive lock on path, as an agent's own process does, until unlock. It fails
+// when the file is locked already.
+func TakeLock(path string) (unlock func(), err error) {
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0o600)
+	if err != nil {
+		return nil, err
+	}
+	if err := lock(f); err != nil {
+		f.Close()
+		return nil, err
+	}
+	return func() { f.Close() }, nil
+}
+
 // testdata is internal/agents/testdata, found from the folder a test runs in.
 func testdata() string {
 	dir, err := os.Getwd()
