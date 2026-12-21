@@ -19,6 +19,7 @@ The name is Dutch for "look".
 |---|---|
 | Claude Code | Supported |
 | Codex | Supported, version 0.157 or newer, started as `codex` in a terminal |
+| Antigravity | Supported, tried with version 1.6, started as `agy` in a terminal |
 | Pi | Planned |
 
 ### Codex
@@ -33,6 +34,19 @@ from it. It never starts Codex or the app server, and never answers an approval.
   so. The Claude Code agents still show.
 - kijk does not see `codex exec`, Codex before 0.157, or a `codex` that could not reach its app
   server and runs its own. It probably does not see the Codex desktop app or the IDE extensions.
+
+### Antigravity
+
+kijk asks the server that each `agy` starts by itself. It reads the address and the access token of
+the server from `~/.gemini/antigravity-cli/daemon`. It sends the token only to that server, on the
+same machine. kijk only lists conversations. It never starts `agy`, and never answers an approval.
+
+- An Antigravity agent shows from its first prompt, and goes away when you quit `agy`.
+- An Antigravity agent that waits for your approval shows as Busy. Antigravity does not tell kijk
+  that it waits.
+- When kijk cannot read the Antigravity agents, the status bar says so. The other agents still show.
+- kijk does not show `agy -p` runs or sub-agents.
+- It is tried with version 1.6 on macOS, and not yet with `agy` on Linux or Windows.
 
 ## Features
 
@@ -270,7 +284,7 @@ The Ctrl+Alt keys of the lists do nothing while you type in a text field. On som
 
 ## Requirements
 
-- A [supported agent](#supported-agents). kijk finds Claude Code agents through the files in `~/.claude`, or in `CLAUDE_CONFIG_DIR` when you set it. It finds Codex agents through the app server socket in `~/.codex`, or in `CODEX_HOME` when you set it.
+- A [supported agent](#supported-agents). kijk finds Claude Code agents through the files in `~/.claude`, or in `CLAUDE_CONFIG_DIR` when you set it. It finds Codex agents through the app server socket in `~/.codex`, or in `CODEX_HOME` when you set it. It finds Antigravity agents through the files in `~/.gemini/antigravity-cli`.
 - `git`. Without it, kijk shows the files but no Git tab.
 - Optional: a Chromium-based browser (Chrome, Edge, Brave, Chromium or Vivaldi), for the app window.
 - Optional: `gh` or `glab`, for the pull request line and the PRs tab, and for `kijk <PR link>`
