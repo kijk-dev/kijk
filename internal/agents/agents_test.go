@@ -70,6 +70,10 @@ func TestFolder(t *testing.T) {
 	if env.folder("OTHER_HOME", ".other"); env.Installed() {
 		t.Fatal("a tool folder removed since is no installed tool")
 	}
+	env.Getenv = func(k string) string { t.Errorf("asked for the variable %q", k); return "" }
+	if d, _ := env.folder("", ".fixed"); d != filepath.Join(env.Home, ".fixed") {
+		t.Fatalf("got %q, want the folder in the home folder of a tool with no variable", d)
+	}
 }
 
 func TestTypeList(t *testing.T) {

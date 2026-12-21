@@ -1,0 +1,77 @@
+[
+  {
+    "method": "ListConversations",
+    "params": {
+      "pageSize": 100,
+      "includeArchived": true
+    },
+    "reply": {
+      "conversations": [
+        {
+          "id": "11111111-0000-4000-8000-000000000001",
+          "metadata": {
+            "createTime": "2026-12-21T21:46:05.631587Z",
+            "projectId": "default-cli-project",
+            "rootConversationId": "11111111-0000-4000-8000-000000000001"
+          },
+          "annotations": {
+            "title": "Add The Cart"
+          },
+          "state": {
+            "summary": "add the cart",
+            "runState": "RUN_STATE_RUNNING",
+            "updateTime": "2026-12-21T21:54:12.300043Z"
+          }
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000002",
+          "metadata": {
+            "createTime": "2026-12-21T21:46:41.205118Z",
+            "projectId": "default-cli-project",
+            "rootConversationId": "11111111-0000-4000-8000-000000000002"
+          },
+          "annotations": {
+            "title": "Fix The Login Bug"
+          },
+          "state": {
+            "summary": "fix the login bug",
+            "runState": "RUN_STATE_IDLE",
+            "updateTime": "2026-12-21T21:52:30.118204Z"
+          }
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000004",
+          "metadata": {
+            "createTime": "2026-12-21T21:48:02.771390Z",
+            "projectId": "default-cli-project",
+            "rootConversationId": "11111111-0000-4000-8000-000000000004"
+          },
+          "annotations": {
+            "title": "List The Files"
+          },
+          "state": {
+            "summary": "list the files",
+            "runState": "RUN_STATE_RUNNING",
+            "updateTime": "2026-12-21T21:48:09.402771Z"
+          }
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000003",
+          "metadata": {
+            "createTime": "2026-12-21T21:45:12.007331Z",
+            "projectId": "default-cli-project",
+            "rootConversationId": "11111111-0000-4000-8000-000000000003"
+          },
+          "annotations": {
+            "title": "Write The Docs"
+          },
+          "state": {
+            "summary": "write the docs",
+            "runState": "RUN_STATE_IDLE",
+            "updateTime": "2026-12-21T21:45:58.660912Z"
+          }
+        }
+      ]
+    }
+  }
+]

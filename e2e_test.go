@@ -2509,6 +2509,7 @@ func TestBrowser(t *testing.T) {
 			a.waitFor("the color of "+at.Label, fmt.Sprintf(`(c => { const e = document.createElement('i'); e.style.color = c; document.body.append(e); `+
 				`const want = getComputedStyle(e).color; e.remove(); return getComputedStyle(%s).color === want; })(%s)`, icon, jsString(color)))
 		}
+		shots(a, "agent-types")
 		a.noErrors()
 	})
 

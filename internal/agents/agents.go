@@ -55,10 +55,13 @@ func NewEnv(version string) *Env {
 	return &Env{Home: home, Getenv: os.Getenv, Version: version}
 }
 
-// folder is a tool's folder: the one in envVar when it is set, else name in the home folder. ok is
-// false when it does not exist: the tool is not installed, so its reader has no sessions and no error.
+// folder is a tool's folder: the one in envVar when it is set, else name in the home folder. envVar
+// is "" for a tool with no such variable. ok is false when the folder does not exist: the tool is not
+// installed, so its reader has no sessions and no error.
 func (e *Env) folder(envVar, name string) (dir string, ok bool) {
-	dir = e.Getenv(envVar)
+	if envVar != "" {
+		dir = e.Getenv(envVar)
+	}
 	if dir == "" {
 		dir = filepath.Join(e.Home, name)
 	}

@@ -7,7 +7,6 @@ import (
 	"encoding/binary"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io"
 	"maps"
 	"net"
@@ -33,7 +32,7 @@ type FakeCodex struct {
 	reply func(c *Conn, id int, method string)
 }
 
-// Record is one request to a real Codex app server and its reply, as in
+// Record is one request to the server of a real agent tool and its reply, as in
 // internal/agents/testdata/codex/replies.json.
 type Record struct {
 	Method string          `json:"method"`
@@ -135,23 +134,9 @@ func (f *FakeCodex) Play(records []Record) {
 }
 
 // Recording is the replies of a real Codex app server in internal/agents/testdata/codex.
-func Recording() []Record {
-	recording.Do(func() {
-		b, err := os.ReadFile(filepath.Join(testdata(), "codex", "replies.json"))
-		if err == nil {
-			err = json.Unmarshal(b, &recorded)
-		}
-		if err != nil {
-			panic(fmt.Sprintf("cannot read the Codex recording: %v", err))
-		}
-	})
-	return recorded
-}
+func Recording() []Record { return codexRecording() }
 
-var (
-	recording sync.Once
-	recorded  []Record
-)
+var codexRecording = sync.OnceValue(func() []Record { return readRecording("codex") })
 
 // Reply sets a handler that answers instead of the normal one; nil gives the normal answers back.
 func (f *FakeCodex) Reply(reply func(c *Conn, id int, method string)) {
